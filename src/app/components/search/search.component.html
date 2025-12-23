@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Search Form</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f9f9f9;
+    }
+    .container {
+      margin-top: 20px;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+    }
+    th, td {
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h4 class="text-center mb-4">Employee Search</h4>
+    
+    <!-- Search Form -->
+    <form class="row g-3 mb-4">
+      <!-- Customer ID -->
+      <div class="col-md-3">
+        <label for="custId" class="form-label">Employee ID</label>
+        <input type="text" id="custId" class="form-control" placeholder="Enter Customer ID">
+      </div>
+
+      <!-- Name -->
+      <div class="col-md-3">
+        <label for="custName" class="form-label">Employee Name</label>
+        <input type="text" id="custName" class="form-control" placeholder="Enter Name">
+      </div>
+
+      <!-- From Date -->
+      <div class="col-md-3">
+        <label for="fromDate" class="form-label">From Date</label>
+        <input type="date" id="fromDate" class="form-control">
+      </div>
+
+      <!-- To Date -->
+      <div class="col-md-3">
+        <label for="toDate" class="form-label">To Date</label>
+        <input type="date" id="toDate" class="form-control">
+      </div>
+
+      <!-- Search Button -->
+      <div class="col-md-12 text-end">
+        <button type="button" class="btn btn-primary" id="searchButton">Search</button>
+      </div>
+    </form>
+
+    <!-- Data Grid -->
+    <div class="mb-3">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search within table">
+    </div>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-light">
+          <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Aadhaar</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Gender</th>
+            <th>Country</th>
+            <th>State</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Dynamic rows will be added here -->
+
+          <tr *ngFor="let e of emp ">
+              <td>{{e.empId}}</td>
+              <td>{{e.empName}}</td>
+              <td>{{e.aadhaar}}</td>
+              <td>{{e.email}}</td>
+              <td>{{e.phone}}</td>
+              <td>{{e.address}}</td>
+              <td>{{e.gender}}</td>
+              <td>{{e.country}}</td>
+              <td>{{e.state}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <nav>
+      <ul class="pagination justify-content-center" id="pagination"></ul>
+    </nav>
+
+    <!-- Create New Customer Button -->
+    <div class="text-end">
+        <div class="example-button-row">
+            <button mat-flat-button>Create new Customer</button>
+          </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sample data
+    const customers = [
+      { id: '12345', name: 'John Doe', aadhaar: '123456789012', email: 'john.doe@example.com', phone: '+1234567890', address: '123 Main St, Apt 4B', gender: 'Male', country: 'India', state: 'Maharashtra', date: '2024-12-01' },
+      { id: '12346', name: 'Jane Smith', aadhaar: '987654321098', email: 'jane.smith@example.com', phone: '+9876543210', address: '456 Elm St', gender: 'Female', country: 'USA', state: 'California', date: '2024-12-05' },
+      { id: '12347', name: 'Alice Brown', aadhaar: '123123123123', email: 'alice.brown@example.com', phone: '+1122334455', address: '789 Oak St', gender: 'Female', country: 'Canada', state: 'Ontario', date: '2024-11-30' },
+      { id: '12348', name: 'Bob White', aadhaar: '987987987987', email: 'bob.white@example.com', phone: '+9988776655', address: '321 Pine St', gender: 'Male', country: 'UK', state: 'London', date: '2024-11-29' },
+      { id: '12349', name: 'Charlie Black', aadhaar: '456456456456', email: 'charlie.black@example.com', phone: '+6677889900', address: '654 Maple St', gender: 'Male', country: 'Australia', state: 'Sydney', date: '2024-11-28' },
+      { id: '12350', name: 'Diana Green', aadhaar: '789789789789', email: 'diana.green@example.com', phone: '+4455667788', address: '987 Birch St', gender: 'Female', country: 'India', state: 'Karnataka', date: '2024-11-27' },
+      { id: '12351', name: 'Ethan Red', aadhaar: '321321321321', email: 'ethan.red@example.com', phone: '+3344556677', address: '159 Cedar St', gender: 'Male', country: 'USA', state: 'Texas', date: '2024-11-26' },
+      { id: '12352', name: 'Fiona Blue', aadhaar: '654654654654', email: 'fiona.blue@example.com', phone: '+2233445566', address: '753 Walnut St', gender: 'Female', country: 'Canada', state: 'Quebec', date: '2024-11-25' },
+      { id: '12353', name: 'George Yellow', aadhaar: '987654321000', email: 'george.yellow@example.com', phone: '+9988001100', address: '246 Ash St', gender: 'Male', country: 'UK', state: 'Manchester', date: '2024-11-24' },
+      { id: '12354', name: 'Hannah Purple', aadhaar: '123000123000', email: 'hannah.purple@example.com', phone: '+7766554433', address: '864 Fir St', gender: 'Female', country: 'India', state: 'Tamil Nadu', date: '2024-11-23' },
+	  { id: '12354', name: 'Hannah Purple', aadhaar: '123000123000', email: 'hannah.purple@example.com', phone: '+7766554433', address: '864 Fir St', gender: 'Female', country: 'India', state: 'Tamil Nadu', date: '2024-11-23' },
+	  { id: '12354', name: 'Hannah Purple', aadhaar: '123000123000', email: 'hannah.purple@example.com', phone: '+7766554433', address: '864 Fir St', gender: 'Female', country: 'India', state: 'Tamil Nadu', date: '2024-11-23' },
+	  { id: '12354', name: 'Hannah Purple', aadhaar: '123000123000', email: 'hannah.purple@example.com', phone: '+7766554433', address: '864 Fir St', gender: 'Female', country: 'India', state: 'Tamil Nadu', date: '2024-11-23' }
+    ];
+
+    let filteredCustomers = [...customers];
+    const rowsPerPage = 10;
+    let currentPage = 1;
+
+    function displayTableData(page) {
+      const startIndex = (page - 1) * rowsPerPage;
+      const endIndex = startIndex + rowsPerPage;
+      const tableBody = document.getElementById('tableBody');
+      tableBody.innerHTML = '';
+
+      filteredCustomers.slice(startIndex, endIndex).forEach(customer => {
+        const row = `<tr>
+          <td><a href="/edit-customer?id=${customer.id}" class="text-primary text-decoration-none">${customer.id}</a></td>
+          <td>${customer.name}</td>
+          <td>${customer.aadhaar}</td>
+          <td>${customer.email}</td>
+          <td>${customer.phone}</td>
+          <td>${customer.address}</td>
+          <td>${customer.gender}</td>
+          <td>${customer.country}</td>
+          <td>${customer.state}</td>
+          <td>${customer.date}</td>
+        </tr>`;
+        tableBody.insertAdjacentHTML('beforeend', row);
+      });
+    }
+
+    function setupPagination() {
+      const totalPages = Math.ceil(filteredCustomers.length / rowsPerPage);
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+
+      for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+        li.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentPage = i;
+          displayTableData(currentPage);
+          setupPagination();
+        });
+        pagination.appendChild(li);
+      }
+    }
+
+    function filterCustomers() {
+      const custId = document.getElementById('custId').value.toLowerCase();
+      const custName = document.getElementById('custName').value.toLowerCase();
+
+      filteredCustomers = customers.filter(customer =>
+        (!custId || customer.id.toLowerCase().includes(custId)) &&
+        (!custName || customer.name.toLowerCase().includes(custName))
+      );
+
+      currentPage = 1;
+      displayTableData(currentPage);
+      setupPagination();
+    }
+
+    document.getElementById('searchButton').addEventListener('click', filterCustomers);
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      filteredCustomers = customers.filter(customer =>
+        customer.id.toLowerCase().includes(query) ||
+        customer.name.toLowerCase().includes(query) ||
+        customer.email.toLowerCase().includes(query)
+      );
+      currentPage = 1;
+      displayTableData(currentPage);
+      setupPagination();
+    });
+
+    // Initial setup
+    displayTableData(currentPage);
+    setupPagination();
+  </script>
+</body>
+</html>
